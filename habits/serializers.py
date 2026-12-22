@@ -8,7 +8,7 @@ from .validators import (ExclusiveRewardValidator,
                          MinimumFrequencyValidator)
 
 
-class HabitsCreateSerializer(serializers.ModelSerializer):
+class HabitsSerializer(serializers.ModelSerializer):
     user = serializers.HiddenField(default=serializers.CurrentUserDefault())
     execution_time = serializers.IntegerField(
         min_value=1,
