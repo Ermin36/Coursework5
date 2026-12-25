@@ -8,7 +8,7 @@ class Habit(models.Model):
     name = models.CharField(max_length=50, verbose_name="Название") # Название
     user = models.ForeignKey(MyUser, on_delete=models.CASCADE, verbose_name="Пользователь") #Пользователь
     place = models.CharField(max_length=100, verbose_name="Место") # Место
-    time = models.TimeField(verbose_name="Время") # Время
+    time = models.DateTimeField(verbose_name="Время") # Время
     action = models.CharField(max_length=50, verbose_name="Действие") # Действие
     pleasant_beneficial_habit = models.BooleanField(default=False,
         verbose_name="Признак приятной привычки") # Признак приятной привычки

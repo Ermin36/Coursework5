@@ -101,6 +101,16 @@ CELERY_TIMEZONE = 'Europe/Moscow'
 CELERY_TASK_TRACK_STARTED = True
 # Максимальное время на выполнение задачи
 CELERY_TASK_TIME_LIMIT = 30 * 60
+
+CELERY_BEAT_SCHEDULER = 'django_celery_beat.schedulers:DatabaseScheduler'
+# ---
+
+#Настройки Бота
+    #VK
+VK_TOKEN = os.getenv("VK_BOT_TOKEN")
+VK_GROUP_ID = os.getenv("VK_GROUP_ID")
+    #Telegram
+TELEGRAM_TOKEN = os.getenv("TELEGRAM_BOT_TOKEN")
 # ---
 
 ROOT_URLCONF = 'config.urls'

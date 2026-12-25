@@ -1,4 +1,5 @@
 from rest_framework import serializers
+from django.utils import timezone
 
 
 class ExclusiveRewardValidator:
@@ -21,6 +22,15 @@ class ExecutionTimeValidator:
         if value > self.max_seconds:
             raise serializers.ValidationError(self.message)
 
+
+class TimeValidator:
+
+    message = "Время должно быть в будущем."
+
+    def __call__(self, value):
+        if value <= timezone.now():
+            raise serializers.ValidationError(self.message)
+        return value
 
 class PleasantHabitOnlyValidator:
     """В связанные привычки могут попадать только приятные привычки."""

@@ -29,6 +29,7 @@ class MyUserManager(BaseUserManager):
 class MyUser(AbstractUser):
 
     email = models.EmailField(unique=True)
+    vk_chat_id = models.PositiveIntegerField(null=True, blank=True, verbose_name='ID чата ВК')
 
     objects = MyUserManager()
 

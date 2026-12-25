@@ -5,11 +5,13 @@ from .validators import (ExclusiveRewardValidator,
                          ExecutionTimeValidator,
                          PleasantHabitOnlyValidator,
                          PleasantHabitConstraintsValidator,
-                         MinimumFrequencyValidator)
+                         MinimumFrequencyValidator,
+                         TimeValidator)
 
 
 class HabitsSerializer(serializers.ModelSerializer):
     user = serializers.HiddenField(default=serializers.CurrentUserDefault())
+    time = serializers.DateTimeField(validators=[TimeValidator()])
     execution_time = serializers.IntegerField(
         min_value=1,
         validators=[ExecutionTimeValidator()],
