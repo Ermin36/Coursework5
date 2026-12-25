@@ -13,13 +13,13 @@ class ExclusiveRewardValidator:
 
 class ExecutionTimeValidator:
     """Время выполнения должно быть не больше 120 секунд."""
-    message = 'Время выполнения должно быть не больше 120 секунд.'
+    message = 'Время выполнения должно быть в диапазоне от 1 до 120 секунд.'
 
     def __init__(self, max_seconds=120):
         self.max_seconds = max_seconds
 
     def __call__(self, value):
-        if value > self.max_seconds:
+        if 1 > value or value > self.max_seconds:
             raise serializers.ValidationError(self.message)
 
 
@@ -30,7 +30,6 @@ class TimeValidator:
     def __call__(self, value):
         if value <= timezone.now():
             raise serializers.ValidationError(self.message)
-        return value
 
 class PleasantHabitOnlyValidator:
     """В связанные привычки могут попадать только приятные привычки."""
@@ -61,5 +60,5 @@ class MinimumFrequencyValidator:
         self.max_days = max_days
 
     def __call__(self, value):
-        if value > self.max_days:
+        if 0 > value or value > self.max_days:
             raise serializers.ValidationError(self.message)
